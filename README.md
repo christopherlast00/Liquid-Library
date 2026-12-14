@@ -6,7 +6,7 @@ LiquidLibrary is a library mod for Probably Stolen that adds utilities that make
 ### Regular Use
 To install the mod for regular use, download the `LiquildLibrary` folder in and place it inside your `Probably Stolen\Mods` folder. If you bought the game on Steam, you can locate the Probably Stolen folder by right clicking on the game, selecting manage, and clicking on browse local files.
 
-For users who just need to download this mod
+For users who just need to download this mod as a dependency for other mods, this is where you can stop.
 
 ### Dependant Mod Makers
 To install the mod to be used for a dependancy that you are creating, follow the instructions above. After adding the file to your mods folder, to access classes in the library from your IDE, open your mod's `.csproj` file and add a new `<reference>` to your `<ItemGroup>` section. Inside the reference, Include `LiquidLibrary` and set the HintPath to the local path of the LiquidLibrary.dll file. This path will most likely be `..\..\Mods\LiquidLibrary\LiquidLibrary.dll`. Finally, so that the library is not compiled within your code, set the reference to not be private.
