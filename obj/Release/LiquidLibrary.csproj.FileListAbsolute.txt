@@ -1,0 +1,7 @@
+C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\modding\Liquid-Library\LiquidLibrary\LiquidLibrary.dll
+C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\modding\Liquid-Library\obj\Release\LiquidLibrary.csproj.AssemblyReference.cache
+C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\modding\Liquid-Library\obj\Release\LiquidLibrary.GeneratedMSBuildEditorConfig.editorconfig
+C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\modding\Liquid-Library\obj\Release\LiquidLibrary.AssemblyInfoInputs.cache
+C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\modding\Liquid-Library\obj\Release\LiquidLibrary.AssemblyInfo.cs
+C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\modding\Liquid-Library\obj\Release\LiquidLibrary.csproj.CoreCompileInputs.cache
+C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\modding\Liquid-Library\obj\Release\LiquidLibrary.dll

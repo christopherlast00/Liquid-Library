@@ -1,0 +1,84 @@
+using HarmonyLib;
+using System.Collections.Generic;
+
+namespace LiquidLibrary
+{
+    [HarmonyPatch(typeof(ChemicalHelper), nameof(ChemicalHelper.HandleTemperatureReaction))]
+    public static class LiquidReactionHandler
+    {
+        public static List<GenericLiquidReaction> registered_reactions = [];
+        // Hashset is only used to prevent mods from accidentally registering a mod multiple times
+        private static readonly HashSet<GenericLiquidReaction> reaction_hashset = [];
+
+        internal static ModLog log;
+
+        public static void RegisterReaction(GenericLiquidReaction reaction)
+        {
+            if (reaction_hashset.Contains(reaction))
+            {
+                log.Warning(string.Format("Attempted to register a reaction that was already registered. Reaction product identifier: {0}",
+                    reaction.product.identifier));
+                return;
+            }
+            
+            registered_reactions.Add(reaction);
+            reaction_hashset.Add(reaction);
+        }
+
+        public static void RegisterReactions(params GenericLiquidReaction[] reactions)
+        {
+            foreach (GenericLiquidReaction reaction in reactions)
+            {
+                RegisterReaction(reaction);
+            }
+        }
+
+
+        /// <summary>
+        /// Removes a reaction from the list of registered reactions. Avoid using this except for cleanup when a mod is disabled as it takes longer for each registered reaction.
+        /// </summary>
+        public static void RemoveReaction(GenericLiquidReaction reaction)
+        {
+            if (!reaction_hashset.Contains(reaction))
+            {
+                log.Warning(string.Format("Attempted to remove a reaction that was not registered. Reaction product identifier: {0}",
+                    reaction.product.identifier));
+                return;
+            }
+
+            // O(n) operation, could take a long time when there are a lot of reactions registered
+            registered_reactions.Remove(reaction);
+            reaction_hashset.Remove(reaction);
+        }
+
+        public static void RemoveReactions(params GenericLiquidReaction[] reactions)
+        {
+            foreach (GenericLiquidReaction reaction in reactions)
+            {
+                RemoveReaction(reaction);
+            }
+        }
+
+        static void Postfix(GameItem container)
+        {
+            int capacity = container.GetTagReadonly("LIQUID_CONTAINER_CAPACITY").GetInt();
+
+            (Dictionary<Liquid, int> container_contents, int total_contents) = ModLiquidLibrary.GetLiquidPartsInfo(container);
+
+            int must_update = 0;
+            foreach (GenericLiquidReaction reaction in registered_reactions)
+            {
+                must_update += reaction.OnProcessReaction(container, capacity, ref total_contents, ref container_contents);
+                log.Log(string.Format("total contents after reaction {0}: {1}", reaction.reaction_id, total_contents));
+            }
+
+            ModLiquidLibrary.SetContainerContents(container, container_contents);
+
+            if (must_update > 0)
+            {
+                WaterFeatureHelper.OnLiquidChanged(container, WaterFeatureHelper.GetWaterFeature(container).IsExposed());
+                SpriteHelper.UpdateWaterContainerSprite(container);
+            }
+        }
+    }
+}

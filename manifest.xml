@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>liquid_library</ID>
+  <Name>Liquid Library</Name>
+  <Author>Christopherlast</Author>
+  <ModVersion>1.0</ModVersion>
+  <Description>A Library mod that adds helper functions to create and register new liquids, a wrapper for more advanced liquid functionality, and more easily created liquid reactions.</Description>
+  <GameVersions>
+    <Version>0.46</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>LiquidLibrary.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>
