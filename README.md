@@ -12,7 +12,7 @@ For users who just need to download this mod as a dependency for other mods, thi
 To install the mod to be used for a dependancy that you are creating, follow the instructions above. After adding the file to your mods folder, to access classes in the library from your IDE, open your mod's `.csproj` file and add a new `<reference>` to your `<ItemGroup>` section. Inside the reference, Include `LiquidLibrary` and set the HintPath to the local path of the LiquidLibrary.dll file. This path will most likely be `..\..\Mods\LiquidLibrary\LiquidLibrary.dll`. Finally, so that the library is not compiled within your code, set the reference to not be private.
 
 Your reference should look something like this:
-```
+```csharp
 <Reference Include="LiquidLibrary">
     <HintPath>..\..\Mods\LiquidLibrary\LiquidLibrary.dll</HintPath>
     <Private>false</Private>
@@ -28,7 +28,7 @@ Do not compile the library with your mod as it will no longer be able to see oth
 
 ## Using The Library
 
-This section will be split into 4 parts, each corresponding to one of the classes provided by the mod. To access any of these classes you can import the entire class by adding `using LiquidLibrary;`{:.csharp .highlight} to your .cs file and using the class name directly. Otherwise, you can import individual classes and set custom names by adding `using [CustomName] = LiquidLibrary.[ClassName];`{:.csharp .highlight}
+This section will be split into 4 parts, each corresponding to one of the classes provided by the mod. To access any of these classes you can import the entire class by adding `using LiquidLibrary;` to your .cs file and using the class name directly. Otherwise, you can import individual classes and set custom names by adding `using [CustomName] = LiquidLibrary.[ClassName];`
 
 ### ModLiquidLibrary
 
