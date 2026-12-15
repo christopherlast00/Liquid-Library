@@ -16,8 +16,8 @@ namespace LiquidLibrary
         {
             if (reaction_hashset.Contains(reaction))
             {
-                log.Warning(string.Format("Attempted to register a reaction that was already registered. Reaction product identifier: {0}",
-                    reaction.product.identifier));
+                log.Warning(string.Format("Attempted to register a reaction that was already registered. Reaction identifier: {0}",
+                    reaction.reaction_id));
                 return;
             }
             
@@ -41,8 +41,8 @@ namespace LiquidLibrary
         {
             if (!reaction_hashset.Contains(reaction))
             {
-                log.Warning(string.Format("Attempted to remove a reaction that was not registered. Reaction product identifier: {0}",
-                    reaction.product.identifier));
+                log.Warning(string.Format("Attempted to remove a reaction that was not registered. Reaction identifier: {0}",
+                    reaction.reaction_id));
                 return;
             }
 
