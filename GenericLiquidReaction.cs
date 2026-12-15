@@ -6,8 +6,7 @@ namespace LiquidLibrary
 {
     public class GenericLiquidReaction()
     {
-        public Liquid product;
-        public int product_multiplier = 1;
+        public Dictionary<Liquid, int> products;
 
         /// <summary>
         /// The ID of the reaction, used for debugging purposes.
@@ -90,9 +89,12 @@ namespace LiquidLibrary
 
             int max_reactions = max_reaction_multiplier;
 
+            // Uses sum which is O(n), in the future this could be cached and only updated when products or reactants are updated
+            int product_per_reaction = products.Values.Sum();
+            int reactant_per_reaction = reactants.Values.Sum();
 
             // Amount of liquid gained per reaction
-            int net_liquid = product_multiplier - reactants.Values.Sum();
+            int net_liquid = product_per_reaction - reactant_per_reaction;
 
             if (!overflows){
                 // Limit reaction count by container capacity
@@ -111,21 +113,24 @@ namespace LiquidLibrary
                 }
             }
 
-            int product_made = max_reactions * product_multiplier;
+            int product_made = max_reactions * product_per_reaction;
 
             // Remove reactants
             foreach (Liquid liquid in reactants.Keys)
             {
                 int reactant_consumed = reactants[liquid] * max_reactions;
                 container_contents[liquid] -= reactant_consumed;
-                total_contents -= reactant_consumed;
             }
+            total_contents -= reactant_per_reaction * max_reactions;
 
             // Prevents the container from being filled over its capacity if overflows is true
             int product_after_overflow = Math.Min(product_made, capacity - total_contents);
 
             // Add the created product
-            container_contents[product] += product_after_overflow;
+            foreach (Liquid liquid in products.Keys){
+                int product_created = products[liquid] * max_reactions;
+                container_contents[liquid] += product_after_overflow;
+            }
             total_contents += product_after_overflow;
             
 
@@ -164,13 +169,14 @@ namespace LiquidLibrary
             use_temperature = true;
         }
 
-        public GenericLiquidReaction(string reaction_identifier, Liquid product_liquid, Dictionary<Liquid, int> reactant_list) : this()
+        public GenericLiquidReaction(string reaction_identifier, Dictionary<Liquid, int> product_list, Dictionary<Liquid, int> reactant_list) : this()
         {
             reaction_id = reaction_identifier;
-            product = product_liquid;
 
             OnProcessReaction = DefaultReactionFunction;
+
             reactants = reactant_list;
+            products = product_list;
         }
     }
 }

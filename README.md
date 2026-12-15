@@ -83,15 +83,13 @@ Custom pricing is not built into the AdvancedLiquid class yet, aside from {Advan
 
 GenericLiquidReactions are a way to efficiently add new reactions to the game without requiring harmony patches or advanced math. Liquid reactions also include more advanced options not seen in vanilla reactions such as exothermic and endothermic reactions. Currently base reactions can only have one product liquid, but that will likely be changed soon.
 
-To create a GenericLiquidReaction, you need a reaction identifier for debugging purposes, a product liquid, and a dictionary of reactant liquid objects and the amount of that reactant that is used in the reaction. Created reactions are not automatically registered. See LiquidReactionHandler to register liquids. To create a reaction with no product, set the product to any liquid and set {GenericLiquidReaction}.product_multiplier to 0.
-
-To changed the amount of product made, set {GenericLiquidReaction}.product_multiplier.
+To create a GenericLiquidReaction, you need a reaction identifier for debugging purposes, a dictionary of product liquid objects and the amount of product created, and a dictionary of reactant liquid objects and the amount of that reactant that is used. Created reactions are not automatically registered. See LiquidReactionHandler to register liquids. To create a reaction with no product, set the product to any liquid and set {GenericLiquidReaction}.product_multiplier to 0.
 
 To set the maximum reactions that can occur within a frame, set {GenericLiquidReaction}.max_reaction_multiplier.
 
 To set the reaction to be temperature sensitive, use {GenericLiquidReaction}.SetReactionTemperatureSettings.
 
-To set the reaction to be exothermic or endothermic, set the {GenericLiquidReaction}.exothermality value. Positive values are exothermic and negative values are endothermic. Released heat is based on the number of reactions that occur, meaning that increasing the product multiplier or reactant multiplier does not change the amount of heat released.
+To set the reaction to be exothermic or endothermic, set the {GenericLiquidReaction}.exothermality value. Positive values are exothermic and negative values are endothermic. Released heat is based on the number of reactions that occur, meaning that increasing the product multiplier or reactant multiplier reduces the amount of heat produced per volume of liquid reacted.
 
 To allow the reaction to overflow set {GenericLiquidReaction}.overflows to true.
 
