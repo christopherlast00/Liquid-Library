@@ -4,12 +4,12 @@ LiquidLibrary is a library mod for Probably Stolen that adds utilities that make
 ## Installation
 
 ### Regular Use
-To install the mod for regular use, download the `LiquildLibrary` folder in and place it inside your `Probably Stolen\Mods` folder. If you bought the game on Steam, you can locate the Probably Stolen folder by right clicking on the game, selecting manage, and clicking on browse local files.
+To install the mod for regular use, either visit the [steam page](https://steamcommunity.com/sharedfiles/filedetails/?id=3856450856) or download the `LiquildLibrary` folder and place it inside your `Probably Stolen\Mods` folder. If you bought the game on Steam, you can locate the `Probably Stolen` folder by right clicking on the game, selecting manage, and clicking on browse local files.
 
 For users who just need to download this mod as a dependency for other mods, this is where you can stop.
 
 ### Dependant Mod Makers
-To install the mod to be used for a dependancy that you are creating, follow the instructions above. After adding the file to your mods folder, to access classes in the library from your IDE, open your mod's `.csproj` file and add a new `<reference>` to your `<ItemGroup>` section. Inside the reference, Include `LiquidLibrary` and set the HintPath to the local path of the LiquidLibrary.dll file. This path will most likely be `..\..\Mods\LiquidLibrary\LiquidLibrary.dll`. Finally, so that the library is not compiled within your code, set the reference to not be private.
+To install the mod to be used for a dependancy that you are creating, follow the instructions above for downloading the mod from this github. After adding the file to your mods folder, to access classes in the library from your IDE, open your mod's `.csproj` file and add a new `<reference>` to your `<ItemGroup>` section. Inside the reference, Include `LiquidLibrary` and set the HintPath to the local path of the LiquidLibrary.dll file. This path will most likely be `..\..\Mods\LiquidLibrary\LiquidLibrary.dll`. Finally, so that the library is not compiled within your code, set the reference to not be private.
 
 Your reference should look something like this:
 ```xml
@@ -25,6 +25,8 @@ Do not compile the library with your mod as it will no longer be able to see oth
     <Mod>liquid_library</Mod>
 </Prerequisites>
 ```
+
+If you post a mod to the steam workshop that requires this library, make sure to add the mod as a required item by clicking "Add/Remove Required Items" then select Liquid Library.
 
 ## Using The Library
 
