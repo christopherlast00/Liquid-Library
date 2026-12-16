@@ -61,12 +61,21 @@ namespace LiquidLibrary
 
         static void Postfix(GameItem container)
         {
+            ProcessReactions(container, registered_reactions);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns>true if any of the reactions made a change that requires an update to the sprites</returns>
+        static bool ProcessReactions(GameItem container, List<GenericLiquidReaction> reactions)
+        {
             int capacity = container.GetTagReadonly("LIQUID_CONTAINER_CAPACITY").GetInt();
 
             (Dictionary<Liquid, int> container_contents, int total_contents) = ModLiquidLibrary.GetLiquidPartsInfo(container);
 
             int must_update = 0;
-            foreach (GenericLiquidReaction reaction in registered_reactions)
+            foreach (GenericLiquidReaction reaction in reactions)
             {
                 must_update += reaction.OnProcessReaction(container, capacity, ref total_contents, ref container_contents);
             }
@@ -76,7 +85,10 @@ namespace LiquidLibrary
             if (must_update > 0)
             {
                 WaterFeatureHelper.OnLiquidChanged(container, WaterFeatureHelper.GetWaterFeature(container).IsExposed());
+                return true;
             }
+
+            return false;
         }
     }
 }

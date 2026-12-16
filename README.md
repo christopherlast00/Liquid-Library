@@ -77,7 +77,9 @@ Advanced liquids can be retrieved via AdvancedLiquid.GetAdvancedLiquid provided 
 
 Custom purities can be set by assigning to {AdvancedLiquid}.purity_array and {AdvancedLiquid}.purity_titles. If you assign custom purity values, make sure to set {AdvancedLiquid}.has_custom_purities to true to indicate to other mods that the purities set are intended. purity_array should be a list of doubles with the minimum purity of the corresponding purity title and purity_titles should be a list of strings with the names of the purities. The default values are the same as the game's water purities. To get the purity string, call {AdvancedLiquid}.GetPurityString with the purity index or the actual purity. The purity index can be retrieved using {AdvancedLiquid}.GetPurityIndex with the purity. There are currently no built in functions to calculate the purity of an advanced liquid in a container.
 
-Custom pricing is not built into the AdvancedLiquid class yet, aside from {AdvancedLiquid}.price, which is not used in library methods. It is suggested to use the price in combination with tags that allow or disallow buyers from buying specific liquids to add custom prices.
+Custom pricing is not built into the AdvancedLiquid class yet, aside from {AdvancedLiquid}.price, which is not used in library methods. A general solution for prices is in the works and will be added soon.
+
+AdvancedLiquid also has a few utility functions such as AdvancedLiquid.ContainsAdvancedLiquid, AdvancedLiquid.ContainsAdvancedLiquidTag(s), and AdvancedLiquid.GetAdvancedLiquid. For more information on these functions see their summary.
 
 ### GenericLiquidReaction
 

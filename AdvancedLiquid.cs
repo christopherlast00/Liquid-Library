@@ -170,6 +170,7 @@ namespace LiquidLibrary
             custom_parameters[key] = value;
         }
 
+        /// <returns>A list of the advanced liquids in the container</returns>
         public List<AdvancedLiquid> GetAdvancedLiquidsInContainer(GameItem container)
         {
             List<AdvancedLiquid> list = [];
@@ -200,7 +201,10 @@ namespace LiquidLibrary
             return false;
         }
 
-
+        /// <summary>
+        /// Similar to ContainsAdvancedLiquid but checks all the tags listed. More efficient than calling ContainsAdvancedLiquidTag multiple times.
+        /// </summary>
+        /// <returns>A hashset containing all the listed tags in the provided list that were also applied to one of the advanced liquids in the container</returns>
         public static HashSet<string> ContainsAdvancedLiquidTags(GameItem container, List<string> tags)
         {
             // Keep track of the tags found already
@@ -235,6 +239,7 @@ namespace LiquidLibrary
             return tag_set;
         }
 
+        /// <returns>True if the container has the given liquid in it</returns>
         public static bool ContainsAdvancedLiquid(GameItem container, AdvancedLiquid liquid)
         {
             return container.ReadTagInt(liquid.liquid.currentPart) > 0;
