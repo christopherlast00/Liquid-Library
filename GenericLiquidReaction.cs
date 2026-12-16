@@ -127,7 +127,7 @@ namespace LiquidLibrary
 
             // Prevents the container from being filled over its capacity if overflows is true
             int product_after_overflow = Math.Min(product_made, capacity - total_contents);
-            double retained = product_made / product_after_overflow;
+            double retained = ((double)product_after_overflow) / product_made;
             double fraction = 0;
 
             // Add the created product
@@ -141,7 +141,7 @@ namespace LiquidLibrary
                 container_contents[liquid] += rounded_product;
             }
             total_contents += product_after_overflow;
-            
+
 
             if (total_contents > 0 && exothermality != 0){
                 // For some reason I can't seem cast the ref to a normal int inline, so just create a new variable for it
