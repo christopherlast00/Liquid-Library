@@ -10,9 +10,13 @@ namespace LiquidLibrary
             AdvancedLiquid.log = log;
             ModLiquidLibrary.log = log;
             LiquidReactionHandler.log = log;
+            GenericLiquidReaction.log = log;
+
+            ChemicalHelper.SkipSettledReactions = false;
+            log.Log("Disabled skipping settled reactions");
         }
 
-        public void OnEnable(){}
-        public void OnDisable(){}
+        public void OnEnable() {}
+        public void OnDisable() {}
     }
 }

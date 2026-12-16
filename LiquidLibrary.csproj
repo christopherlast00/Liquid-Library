@@ -3,6 +3,11 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>latest</LangVersion>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>LiquidLibrary</OutputPath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,14 +27,17 @@
       <HintPath>..\..\Probably Stolen_Data\Managed\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Compile Remove ="ExampleMod/**"/>
   </ItemGroup>
 
-  <PropertyGroup>
-    <DebugType>none</DebugType>
-    <DebugSymbols>false</DebugSymbols>
-    <GenerateDependencyFile>false</GenerateDependencyFile>
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <OutputPath>LiquidLibrary</OutputPath>
-  </PropertyGroup>
+  <Target Name="Copy" AfterTargets="Build">
+    <ItemGroup>
+      <OutputFiles Include="$(OutputPath)**\*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(OutputFiles)" 
+          DestinationFiles="@(OutputFiles->'..\..\Mods\LiquidLibrary\%(RecursiveDir)%(Filename)%(Extension)')" 
+          SkipUnchangedFiles="true" />
+  </Target>
 
 </Project>

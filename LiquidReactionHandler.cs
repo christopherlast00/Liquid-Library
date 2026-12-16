@@ -69,15 +69,13 @@ namespace LiquidLibrary
             foreach (GenericLiquidReaction reaction in registered_reactions)
             {
                 must_update += reaction.OnProcessReaction(container, capacity, ref total_contents, ref container_contents);
-                log.Log(string.Format("total contents after reaction {0}: {1}", reaction.reaction_id, total_contents));
             }
 
-            ModLiquidLibrary.SetContainerContents(container, container_contents);
+            ModLiquidLibrary.SetContainerContents(container, container_contents, true);
 
             if (must_update > 0)
             {
                 WaterFeatureHelper.OnLiquidChanged(container, WaterFeatureHelper.GetWaterFeature(container).IsExposed());
-                SpriteHelper.UpdateWaterContainerSprite(container);
             }
         }
     }

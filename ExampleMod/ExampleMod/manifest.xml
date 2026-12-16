@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>example_mod</ID>
+  <Name>Example Mod</Name>
+  <Author>Christopherlast</Author>
+  <ModVersion>1.0</ModVersion>
+  <Description>An example dependent mod for the Liquid Library mod.</Description>
+  <GameVersions>
+    <Version>1.0.0 - 1.0.1</Version>
+  </GameVersions>
+  <Prerequisites>
+    <Mod>liquid_library</Mod>
+  </Prerequisites>
+  <Assemblies>
+    <Assembly>ExampleMod.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

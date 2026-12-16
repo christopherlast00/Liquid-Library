@@ -6,6 +6,8 @@ namespace LiquidLibrary
 {
     public class GenericLiquidReaction()
     {
+        internal static ModLog log;
+
         public Dictionary<Liquid, int> products;
 
         /// <summary>
@@ -125,11 +127,18 @@ namespace LiquidLibrary
 
             // Prevents the container from being filled over its capacity if overflows is true
             int product_after_overflow = Math.Min(product_made, capacity - total_contents);
+            double retained = product_made / product_after_overflow;
+            double fraction = 0;
 
             // Add the created product
             foreach (Liquid liquid in products.Keys){
                 int product_created = products[liquid] * max_reactions;
-                container_contents[liquid] += product_after_overflow;
+                double actual_product = product_created * retained;
+
+                int rounded_product = (int)Math.Round(actual_product + fraction);
+                fraction += actual_product - rounded_product;
+
+                container_contents[liquid] += rounded_product;
             }
             total_contents += product_after_overflow;
             

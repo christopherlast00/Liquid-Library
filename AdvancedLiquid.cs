@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using JetBrains.Annotations;
 
 namespace LiquidLibrary
 {
@@ -169,6 +170,76 @@ namespace LiquidLibrary
             custom_parameters[key] = value;
         }
 
+        public List<AdvancedLiquid> GetAdvancedLiquidsInContainer(GameItem container)
+        {
+            List<AdvancedLiquid> list = [];
+            foreach (AdvancedLiquid liquid in advanced_liquids)
+            {
+                if (container.ReadTagInt(liquid.liquid.currentPart) > 0)
+                {
+                    list.Add(liquid);
+                }
+            }
+
+            return list;
+        }
+
+        /// <summary>
+        /// Determines if a container has a liquid with a specific tag. Do not use this function if you need to check for multiple tags,
+        /// use ContainsAdvancedLiquidTags or your own loop for better performance.
+        /// </summary>
+        /// <returns>true if an advanced liquid in the container is tagged with tag, otherwise false</returns>
+        public static bool ContainsAdvancedLiquidTag(GameItem container, string tag)
+        {
+            foreach (AdvancedLiquid liquid in advanced_liquids)
+            {
+                if (!liquid.IsTag(tag)) continue;
+                if (ContainsAdvancedLiquid(container, liquid)) return true;
+            }
+
+            return false;
+        }
+
+
+        public static HashSet<string> ContainsAdvancedLiquidTags(GameItem container, List<string> tags)
+        {
+            // Keep track of the tags found already
+            HashSet<string> tag_set = [];
+
+            foreach (AdvancedLiquid liquid in advanced_liquids)
+            {
+                // Skip remaining liquids if all tags have been found already
+                if (tags.Count == 0) return tag_set;
+
+                // Don't use a foreach loop since items can be removed while the loop is running
+                for (int i = 0; i < tags.Count; i++)
+                {
+                    string tag = tags[i];
+
+                    if (!liquid.IsTag(tag)) continue;
+                    if (container.ReadTagInt(liquid.liquid.currentPart) > 0)
+                    {
+                        // Remove the tag from the list so it isn't checked for following advanced liquids
+                        // This could be slower if just one or a few advanced liquids have all the tags, but its unlikely
+                        // This is also O(n) so the function is O(n^2) for tag count, but it shouldn't be a frame eater
+                        tags.RemoveAt(i);
+
+                        // Offset the index so it doesn't skip elements
+                        i--;
+
+                        tag_set.Add(tag);
+                    }
+                }
+            }
+
+            return tag_set;
+        }
+
+        public static bool ContainsAdvancedLiquid(GameItem container, AdvancedLiquid liquid)
+        {
+            return container.ReadTagInt(liquid.liquid.currentPart) > 0;
+        }
+
         /// <summary>
         /// Gets the purity index given the purity using the purity array of the liquid
         /// </summary>
@@ -196,6 +267,7 @@ namespace LiquidLibrary
             }
             return "";
         }
+
 
         /// <summary>
         /// Get the purity title from the purity titles of the liquid using its purity array and the provided purity

@@ -1,5 +1,5 @@
 # Liquid-Library
-LiquidLibrary is a library mod for Probably Stolen that adds utilities that make it easier to create and register liquids, add more information to liquids, and add new efficient liquid reactions. It is created for efficiency when using many mods that add liquids and reactions at once and for compatability between dependants.
+LiquidLibrary is a library mod for Probably Stolen that adds utilities that make it easier to create and register liquids, add more information to liquids, and add new efficient liquid reactions. It is created for efficiency when using many mods that add liquids and reactions at once and for compatability between dependents.
 
 ## Installation
 

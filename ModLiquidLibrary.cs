@@ -144,11 +144,11 @@ namespace LiquidLibrary
         /// Sets the contents of a container to a provided content list.
         /// Only sets liquids that are registered to Liquid.Liquids and removes all liquids not listed in contents.
         /// </summary>
-        public static void SetContainerContents(GameItem container, Dictionary<Liquid, int> contents)
+        public static void SetContainerContents(GameItem container, Dictionary<Liquid, int> contents, bool skip_validate_tags = false)
         {
             foreach (Liquid liquid in Liquid.Liquids)
             {
-                container.ModifyTag(liquid.currentPart, (tag) => tag.SetInt(contents.TryGetValue(liquid, out int value) ? value : 0));
+                container.ModifyTag(liquid.currentPart, (tag) => tag.SetInt(contents.TryGetValue(liquid, out int value) ? value : 0), skip_validate_tags);
             }
         }
 
