@@ -119,7 +119,7 @@ namespace LiquidLibrary
             int total_parts = 0;
             foreach (Liquid liquid in Liquid.Liquids)
             {
-                parts[liquid.identifier] = container.GetTagReadonly(liquid.currentPart).GetInt();
+                parts[liquid.identifier] = container.ReadTagInt(liquid.currentPart);
                 total_parts += parts[liquid.identifier];
             }
 
@@ -132,7 +132,7 @@ namespace LiquidLibrary
             int total_parts = 0;
             foreach (Liquid liquid in Liquid.Liquids)
             {
-                parts[liquid] = container.GetTagReadonly(liquid.currentPart).GetInt();
+                parts[liquid] = container.ReadTagInt(liquid.currentPart);
                 total_parts += parts[liquid];
             }
 
@@ -152,13 +152,24 @@ namespace LiquidLibrary
             }
         }
 
+        /// <summary>
+        /// Sets the contents of a container to a provided content list.
+        /// Does not remove unlisted liquids, but is usually more efficient than SetContainerContents.
+        /// </summary>
+        public static void SetContainerContentsNoRemove(GameItem container, Dictionary<Liquid, int> contents, bool skip_validate_tags = false)
+        {
+            foreach (Liquid liquid in contents.Keys)
+            {
+                container.ModifyTag(liquid.currentPart, (tag) => tag.SetInt(contents.TryGetValue(liquid, out int value) ? value : 0), skip_validate_tags);
+            }
+        }
 
         public static Dictionary<string, int> GetLiquidPartsDictStr(GameItem container)
         {
             Dictionary<string, int> parts = [];
             foreach (Liquid liquid in Liquid.Liquids)
             {
-                parts[liquid.identifier] = container.GetTagReadonly(liquid.currentPart).GetInt();
+                parts[liquid.identifier] = container.ReadTagInt(liquid.currentPart);
             }
 
             return parts;
@@ -169,7 +180,7 @@ namespace LiquidLibrary
             Dictionary<Liquid, int> parts = [];
             foreach (Liquid liquid in Liquid.Liquids)
             {
-                parts[liquid] = container.GetTagReadonly(liquid.currentPart).GetInt();
+                parts[liquid] = container.ReadTagInt(liquid.currentPart);
             }
 
             return parts;

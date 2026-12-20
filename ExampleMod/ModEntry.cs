@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 // Make sure you add this to your imports otherwise you can't see the classes implemented by the library
 using LiquidLibrary;
+using LiquidLibrary.ReactionTypes;
 
 namespace ExampleMod
 {
@@ -81,7 +82,7 @@ namespace ExampleMod
             }
 
             // Create your reactions and set their settings beforehand
-            GenericLiquidReaction foam_reaction = new(ModTags.foam_reaction_identifier,
+            BasicReaction foam_reaction = new(ModTags.foam_reaction_identifier,
                 // Define the products created first
                 new()
                 {
@@ -103,7 +104,7 @@ namespace ExampleMod
             };
             mod_reactions.Add(foam_reaction);
 
-            GenericLiquidReaction thermite_reaction = new(ModTags.thermite_reaction_identifier,
+            BasicReaction thermite_reaction = new(ModTags.thermite_reaction_identifier,
                 new()
                 {
                    {aluminum_oxide, 1},

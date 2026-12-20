@@ -1,5 +1,6 @@
 using HarmonyLib;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace LiquidLibrary
 {
@@ -65,22 +66,28 @@ namespace LiquidLibrary
         }
 
         /// <summary>
-        /// 
+        /// Processes a list of reactions for a container
         /// </summary>
         /// <returns>true if any of the reactions made a change that requires an update to the sprites</returns>
         static bool ProcessReactions(GameItem container, List<GenericLiquidReaction> reactions)
         {
-            int capacity = container.GetTagReadonly("LIQUID_CONTAINER_CAPACITY").GetInt();
+            int capacity = container.ReadTagInt("LIQUID_CONTAINER_CAPACITY");
 
             (Dictionary<Liquid, int> container_contents, int total_contents) = ModLiquidLibrary.GetLiquidPartsInfo(container);
+            double container_temp = container.ReadTagDouble("CONTAINER_TEMP_TAG");
 
             int must_update = 0;
             foreach (GenericLiquidReaction reaction in reactions)
             {
-                must_update += reaction.OnProcessReaction(container, capacity, ref total_contents, ref container_contents);
+                if (!(reaction.OnProcessReactionEarly?.Invoke(container, capacity, total_contents, container_contents, container_temp) ?? true)) continue;
+
+                must_update += reaction.OnProcessReaction?.Invoke(container, capacity, ref total_contents, ref container_contents, ref container_temp) ?? 0;
+                must_update += reaction.OnProcessReactionLate?.Invoke(container, capacity, ref total_contents, ref container_contents, ref container_temp) ?? 0;
             }
 
+            
             ModLiquidLibrary.SetContainerContents(container, container_contents, true);
+            container.ModifyTag("CONTAINER_TEMP_TAG", (tag) => tag.SetDouble(container_temp), true);
 
             if (must_update > 0)
             {

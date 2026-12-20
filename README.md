@@ -83,19 +83,9 @@ AdvancedLiquid also has a few utility functions such as AdvancedLiquid.ContainsA
 
 ### GenericLiquidReaction
 
-GenericLiquidReactions are a way to efficiently add new reactions to the game without requiring harmony patches or advanced math. Liquid reactions also include more advanced options not seen in vanilla reactions such as exothermic and endothermic reactions. Currently base reactions can only have one product liquid, but that will likely be changed soon.
+GenericLiquidReactions are a way to efficiently add new reactions to the game without requiring harmony patches or advanced math. GenericLiquidReactions themselves hold no information about a reaction, but derived classes such as BasicReaction and DissipationReaction do.
 
-To create a GenericLiquidReaction, you need a reaction identifier for debugging purposes, a dictionary of product liquid objects and the amount of product created, and a dictionary of reactant liquid objects and the amount of that reactant that is used. Created reactions are not automatically registered. See LiquidReactionHandler to register liquids. To create a reaction with no product, set the product to any liquid and set {GenericLiquidReaction}.product_multiplier to 0.
-
-To set the maximum reactions that can occur within a frame, set {GenericLiquidReaction}.max_reaction_multiplier.
-
-To set the reaction to be temperature sensitive, use {GenericLiquidReaction}.SetReactionTemperatureSettings.
-
-To set the reaction to be exothermic or endothermic, set the {GenericLiquidReaction}.exothermality value. Positive values are exothermic and negative values are endothermic. Released heat is based on the number of reactions that occur, meaning that increasing the product multiplier or reactant multiplier reduces the amount of heat produced per volume of liquid reacted.
-
-To allow the reaction to overflow set {GenericLiquidReaction}.overflows to true.
-
-GenericLiquidReactions have a default reaction behavior that handles most generic cases, but it can be overridden. Firstly, the {GenericLiquidReaction}.OnProcessReactionEarly function returns a bool that tells the reaction handler whether or not to continue with the reaction. If this isn't enough, the {GenericLiquidReaction}.OnProcessReactionLate function allows you to make modifications to the container and its contents after the default reaction has processed. If neither of these are sufficient, {GenericLiquidReaction}.OnProcessReaction can be overridden, but it must handle {GenericLiquidReaction}.OnProcessReactionEarly and Late on its own. To see the format of the functions required for {GenericLiquidReaction}.OnProcessReaction and {GenericLiquidReaction}.OnProcessReactionLate see GenericLiquidReaction.ProcessReaction.
+To create a GenericLiquidReaction, you need a reaction identifier for debugging purposes. Built in reaction types are there to make it easier to do basic reactions, but more advanced ones can be created by creating an instance of GenericLiquidReaction rather than one of it it's subclasses.
 
 ### LiquidReactionHandler
 
@@ -104,3 +94,5 @@ LiquidReactionHandler processes registered reactions after the game's default re
 To register a reaction or a list of reactions use LiquidReactionHandler.RegisterReaction(s).
 
 To remove a reaction or list of reactions use LiquidReactionHandler.RemoveReaction(s). Avoid removing reactions except when the mod is disabling as it can be slow when there are many registered reactions.
+
+To process a list of reactions manually call LiquidReactionHandler.ProcessReactions with the container and list of reactions. Separating reactions into multiple processes can drastically reduce performance when done on a large scale, so group as many reactions into one call as possible.
