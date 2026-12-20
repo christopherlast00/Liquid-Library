@@ -88,11 +88,17 @@ GenericLiquidReactions are a way to efficiently add new reactions to the game wi
 To create a GenericLiquidReaction, you need a reaction identifier for debugging purposes. Built in reaction types are there to make it easier to do basic reactions, but more advanced ones can be created by creating an instance of GenericLiquidReaction rather than one of it it's subclasses.
 
 List of subclasses of GenericLiquidReaction:
+
 BasicReaction: Works the exact same as the old default GenericLiquidReaction function. That is, it takes a list of inputs and outputs and processes as much as possible up to a limit.
+
 DissipationReaction: Makes a liquid disappear over time by percent
+
 DegradationReaction: Functions the same as the dissipation reaction but has an extra output
+
 CatalystReaction: Takes an input liquid, a catalyst liquid and a good and bad output. Functions similar to vanilla dream cap mush and coffee bean mush behavior where the bad output amount is decrease as the amount of catalyst liquid is increased
+
 AdvancedDissipationReaction: Similar to DissipationReaction, but dissipation rates can change based on temperature. This is calculated using a list of linearly interpolated temperature, rate pairs
+
 AdvancedDegradationReaction: Similar to DegradationReaction, but degradation rates and efficiencies can change based on temperature.
 
 For behavior that is not built into one of these subclasses and instance of GenericLiquidReaction can be created and given a custom OnProcessedReaction value.
