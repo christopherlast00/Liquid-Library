@@ -113,13 +113,19 @@ namespace LiquidLibrary
             }
         }
 
+
+        public static int GetLiquidContent(GameItem container, Liquid liquid)
+        {
+            return container.ReadTagInt(liquid.currentPart);
+        }
+
         public static (Dictionary<string, int>, int) GetLiquidPartsInfoStr(GameItem container)
         {
             Dictionary<string, int> parts = [];
             int total_parts = 0;
             foreach (Liquid liquid in Liquid.Liquids)
             {
-                parts[liquid.identifier] = container.ReadTagInt(liquid.currentPart);
+                parts[liquid.identifier] = GetLiquidContent(container, liquid);
                 total_parts += parts[liquid.identifier];
             }
 
@@ -132,13 +138,35 @@ namespace LiquidLibrary
             int total_parts = 0;
             foreach (Liquid liquid in Liquid.Liquids)
             {
-                parts[liquid] = container.ReadTagInt(liquid.currentPart);
+                parts[liquid] = GetLiquidContent(container, liquid);
                 total_parts += parts[liquid];
             }
 
             return (parts, total_parts);
         }
 
+        public static Dictionary<string, int> GetLiquidPartsDictStr(GameItem container)
+        {
+            Dictionary<string, int> parts = [];
+            foreach (Liquid liquid in Liquid.Liquids)
+            {
+                parts[liquid.identifier] = GetLiquidContent(container, liquid);
+            }
+
+            return parts;
+        }
+
+        public static Dictionary<Liquid, int> GetLiquidPartsDict(GameItem container)
+        {
+            Dictionary<Liquid, int> parts = [];
+            foreach (Liquid liquid in Liquid.Liquids)
+            {
+                parts[liquid] = GetLiquidContent(container, liquid);
+            }
+
+            return parts;
+        }
+        
 
         /// <summary>
         /// Sets the contents of a container to a provided content list.
@@ -164,27 +192,6 @@ namespace LiquidLibrary
             }
         }
 
-        public static Dictionary<string, int> GetLiquidPartsDictStr(GameItem container)
-        {
-            Dictionary<string, int> parts = [];
-            foreach (Liquid liquid in Liquid.Liquids)
-            {
-                parts[liquid.identifier] = container.ReadTagInt(liquid.currentPart);
-            }
-
-            return parts;
-        }
-
-        public static Dictionary<Liquid, int> GetLiquidPartsDict(GameItem container)
-        {
-            Dictionary<Liquid, int> parts = [];
-            foreach (Liquid liquid in Liquid.Liquids)
-            {
-                parts[liquid] = container.ReadTagInt(liquid.currentPart);
-            }
-
-            return parts;
-        }
 
         /// <summary>
         /// Formats a liquid count into a string to be displayed based on its size.
