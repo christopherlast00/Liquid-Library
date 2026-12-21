@@ -38,7 +38,7 @@ namespace LiquidLibrary
         /// <summary>
         /// Removes a reaction from the list of registered reactions. Avoid using this except for cleanup when a mod is disabled as it takes longer for each registered reaction.
         /// </summary>
-        public static void RemoveReaction(GenericLiquidReaction reaction)
+        public static void RemoveReaction(GenericLiquidReaction reaction, bool rescan_declarations = true)
         {
             if (!reaction_hashset.Contains(reaction))
             {
@@ -52,11 +52,14 @@ namespace LiquidLibrary
             reaction_hashset.Remove(reaction);
         }
 
+        /// <summary>
+        /// Removes a list of registered reactions.
+        /// </summary>
         public static void RemoveReactions(params GenericLiquidReaction[] reactions)
         {
             foreach (GenericLiquidReaction reaction in reactions)
             {
-                RemoveReaction(reaction);
+                RemoveReaction(reaction, false);
             }
         }
 
@@ -73,20 +76,21 @@ namespace LiquidLibrary
         {
             int capacity = container.ReadTagInt("LIQUID_CONTAINER_CAPACITY");
 
-            (Dictionary<Liquid, int> container_contents, int total_contents) = ModLiquidLibrary.GetLiquidPartsInfo(container);
+            // This call takes the majority of the time when reactions are created efficiently. The number of liquids added will likely be the bottleneck for performance
+            (Dictionary<Liquid, int> initial_contents, int total_contents) = ModLiquidLibrary.GetLiquidPartsInfo(container);
             double container_temp = container.ReadTagDouble("CONTAINER_TEMP_TAG");
+            Dictionary<Liquid, int> container_contents = [];
 
             int must_update = 0;
             foreach (GenericLiquidReaction reaction in reactions)
             {
-                if (!(reaction.OnProcessReactionEarly?.Invoke(container, capacity, total_contents, container_contents, container_temp) ?? true)) continue;
+                if (!(reaction.OnProcessReactionEarly?.Invoke(container, capacity, total_contents, container_contents, initial_contents, container_temp) ?? true)) continue;
 
-                must_update += reaction.OnProcessReaction?.Invoke(container, capacity, ref total_contents, ref container_contents, ref container_temp) ?? 0;
-                must_update += reaction.OnProcessReactionLate?.Invoke(container, capacity, ref total_contents, ref container_contents, ref container_temp) ?? 0;
+                must_update += reaction.OnProcessReaction?.Invoke(container, capacity, ref total_contents, ref container_contents, initial_contents, ref container_temp) ?? 0;
+                must_update += reaction.OnProcessReactionLate?.Invoke(container, capacity, ref total_contents, ref container_contents, initial_contents, ref container_temp) ?? 0;
             }
-
             
-            ModLiquidLibrary.SetContainerContents(container, container_contents, true);
+            ModLiquidLibrary.SetContainerContentsNoRemove(container, container_contents, true);
             container.ModifyTag("CONTAINER_TEMP_TAG", (tag) => tag.SetDouble(container_temp), true);
 
             if (must_update > 0)

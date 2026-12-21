@@ -24,18 +24,19 @@ namespace LiquidLibrary.ReactionTypes
         }
 
 
-        public int DefaultReaction(GameItem container, int capacity, ref int total_contents, ref Dictionary<Liquid, int> container_contents, ref double container_temp)
+        public int DefaultReaction(GameItem container, int capacity, ref int total_contents, ref Dictionary<Liquid, int> container_contents,
+            Dictionary<Liquid, int> initial_contents, ref double container_temp)
         {
             if (use_temperature && (container_temp < min_temperature || (use_temperature && container_temp > max_temperature))) return 0;
 
-            int contents = container_contents[liquid];
+            int contents = GetLiquidContent(container_contents, initial_contents, liquid);
             if (contents <= 0) return 0;
 
             int removed_amount = (int) (removed_percentage * contents);
             if (contents <= minimum_amount || container_temp >= full_remove_temp) removed_amount = contents;
 
             total_contents -= removed_amount;
-            container_contents[liquid] -= removed_amount;
+            ChangeLiquidContent(ref container_contents, initial_contents, liquid, -removed_amount);
             
             return 1;
         }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Net.Mime;
 
 namespace LiquidLibrary
 {
@@ -16,11 +17,12 @@ namespace LiquidLibrary
         /// Called before processing a reaction. Returns true to proceed with the reaction and false to cancel it.
         /// Refer to GenericLiquidReaction.ProcessReaction for the parameters provided.
         /// </summary>
-        public Func<GameItem, int, int, Dictionary<Liquid, int>, double , bool> OnProcessReactionEarly;
+        public Func<GameItem, int, int, Dictionary<Liquid, int>, Dictionary<Liquid, int>, double , bool> OnProcessReactionEarly;
 
 
         // Ugly, but its the easiest way I found to add reference parameters to the variable type
-        public delegate int ProcessReaction(GameItem container, int capacity, ref int total_contents, ref Dictionary<Liquid, int> container_contents, ref double container_temp);
+        public delegate int ProcessReaction(GameItem container, int capacity, ref int total_contents,
+            ref Dictionary<Liquid, int> container_contents, Dictionary<Liquid, int> initial_contents, ref double container_temp);
 
         /// <summary>
         /// Called when processing a reaction.
@@ -35,6 +37,26 @@ namespace LiquidLibrary
         /// Refer to GenericLiquidReaction.ProcessReaction for the parameters provided.
         /// </summary>
         public ProcessReaction OnProcessReactionLate;
+
+        public delegate int GetLiquidContentType(Dictionary<Liquid, int> container_contents, Dictionary<Liquid, int> initial_contents, Liquid liquid);
+        public static int GetLiquidContent(Dictionary<Liquid, int> container_contents, Dictionary<Liquid, int> initial_contents, Liquid liquid)
+        {
+            if (container_contents.TryGetValue(liquid, out int content)) return content;
+            return initial_contents[liquid];
+        }
+
+        public delegate void ChangeLiquidContentType(ref Dictionary<Liquid, int> container_contents, Dictionary<Liquid, int> initial_contents, Liquid liquid, int diff);
+        public static void ChangeLiquidContent(ref Dictionary<Liquid, int> container_contents, Dictionary<Liquid, int> initial_contents, Liquid liquid, int diff)
+        {
+            if (!container_contents.ContainsKey(liquid)) container_contents.Add(liquid, initial_contents[liquid]);
+            container_contents[liquid] += diff;
+        }
+
+        public delegate void SetLiquidContentType(ref Dictionary<Liquid, int> container_contents, Liquid liquid, int content);
+        public static void SetLiquidContent(ref Dictionary<Liquid, int> container_contents, Liquid liquid, int content)
+        {
+            container_contents[liquid] = content;
+        }
 
         public GenericLiquidReaction(string reaction_identifier) : this()
         {

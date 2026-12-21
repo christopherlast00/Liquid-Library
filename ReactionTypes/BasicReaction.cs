@@ -40,7 +40,8 @@ namespace LiquidLibrary.ReactionTypes
 
 
         // Rather than modifying actual tags in every reaction, speed up performance slightly by only updating a dictionary, then updating tags after all reactions have been processed
-        public int DefaultReaction(GameItem container, int capacity, ref int total_contents, ref Dictionary<Liquid, int> container_contents, ref double container_temp)
+        public int DefaultReaction(GameItem container, int capacity, ref int total_contents, ref Dictionary<Liquid, int> container_contents,
+            Dictionary<Liquid, int> initial_contents, ref double container_temp)
         {
             if (use_temperature && !(container_temp <= max_temperature && container_temp >= min_temperature)) return 0;
 
@@ -62,7 +63,7 @@ namespace LiquidLibrary.ReactionTypes
             foreach (Liquid liquid in reactants.Keys)
             {
                 int reaction_quantity = reactants[liquid];
-                max_reactions = Math.Min(container_contents[liquid] / reaction_quantity, max_reactions);
+                max_reactions = Math.Min(GetLiquidContent(container_contents, initial_contents, liquid) / reaction_quantity, max_reactions);
 
                 if (max_reactions <= 0)
                 {
@@ -76,7 +77,7 @@ namespace LiquidLibrary.ReactionTypes
             foreach (Liquid liquid in reactants.Keys)
             {
                 int reactant_consumed = reactants[liquid] * max_reactions;
-                container_contents[liquid] -= reactant_consumed;
+                ChangeLiquidContent(ref container_contents, initial_contents, liquid, -reactant_consumed);
             }
             total_contents -= reactant_per_reaction * max_reactions;
 
@@ -93,7 +94,7 @@ namespace LiquidLibrary.ReactionTypes
                 int rounded_product = (int)Math.Round(actual_product);
                 fraction += actual_product - rounded_product;
 
-                container_contents[liquid] += rounded_product;
+                ChangeLiquidContent(ref container_contents, initial_contents, liquid, rounded_product);
             }
             total_contents += product_after_overflow;
 

@@ -31,12 +31,13 @@ namespace LiquidLibrary.ReactionTypes
             use_temperature = true;
         }
 
-        public int DefaultReaction(GameItem container, int capacity, ref int total_contents, ref Dictionary<Liquid, int> container_contents, ref double container_temp)
+        public int DefaultReaction(GameItem container, int capacity, ref int total_contents, ref Dictionary<Liquid, int> container_contents,
+            Dictionary<Liquid, int> initial_contents, ref double container_temp)
         {
             if (container_temp < min_temperature || container_temp > max_temperature) return 0;
 
-            int reactant_content = container_contents[liquid];
-            int catalyst_content = container_contents[catalyst];
+            int reactant_content = GetLiquidContent(container_contents, initial_contents, liquid);
+            int catalyst_content = GetLiquidContent(container_contents, initial_contents, catalyst);
 
             if (reactant_content <= 0 || catalyst_content <= 0) return 0;
 
@@ -46,11 +47,11 @@ namespace LiquidLibrary.ReactionTypes
             double catalyst_ratio = catalyst_content / reactant_content;
             double output_purity = catalyst_ratio >= optimal_ratio ? max_yield : max_yield * catalyst_ratio / optimal_ratio;
 
-            container_contents[liquid] -= to_process;
+            ChangeLiquidContent(ref container_contents, initial_contents, liquid, -to_process);
 
             int extract_amount = (int) (output_purity * to_process);
-            container_contents[liquid_good] += extract_amount;
-            container_contents[liquid_bad] += to_process - extract_amount;
+            ChangeLiquidContent(ref container_contents, initial_contents, liquid_good, extract_amount);
+            ChangeLiquidContent(ref container_contents, initial_contents, liquid_bad, to_process - extract_amount);
 
             return 1;
         }
